@@ -16,25 +16,27 @@ libraryDependencies += "com.github.mrdimosthenis" %% "synapses" % "8.0.0"
 import synapses.lib.Net
 ```
 
-### Create a random neural network by providing its layer sizes
+### Create a neural network by providing its layer sizes
 
 ```scala
-val randNet = Net(List(2, 3, 1))
+val randNet = Net(List(2, 3, 1), seed = 1000)
 ```
 
 * Input layer: the first layer of the network has 2 nodes.
 * Hidden layer: the second layer has 3 neurons.
 * Output layer: the third layer has 1 neuron.
 
-### Get the json of the random neural network
+The weights are initialized randomly; a `seed` makes the initialization reproducible.
+
+### Get the json of the neural network
 
 ```scala
 randNet.json()
 // res0: String = """[
-//   [{"activationF" : "sigmoid", "weights" : [-0.5,0.1,0.8]},
-//    {"activationF" : "sigmoid", "weights" : [0.7,0.6,-0.1]},
-//    {"activationF" : "sigmoid", "weights" : [-0.8,-0.1,-0.7]}],
-//   [{"activationF" : "sigmoid", "weights" : [0.5,-0.3,-0.4,-0.5]}]
+//   [{"activationF" : "sigmoid", "weights" : [-0.4203698112641414,-0.1496727007713341,-0.8928384189584146]},
+//    {"activationF" : "sigmoid", "weights" : [0.9211880913772268,0.027180243817137795,0.10852652658514339]},
+//    {"activationF" : "sigmoid", "weights" : [-0.20162813099768573,-0.10075233916843396,-0.3161167802991376]}],
+//   [{"activationF" : "sigmoid", "weights" : [-0.9489930079469029,-0.26015677306584273,-0.6978873003833059,0.2874994065396639]}]
 // ]"""
 ```
 

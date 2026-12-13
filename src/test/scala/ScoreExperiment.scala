@@ -3,76 +3,63 @@ import java.io.File
 import org.junit.{Ignore, Test}
 import org.junit.Assert.*
 import scala.io.Source
-import scala.util.chaining._
-import scala.util.Random
 import synapses.lib._
 
 class ScoreExperiment:
 
+  private val trainSize = 5000
+
+  private val testSize = 1000
+
+  private val epochs = 5
+
+  private val learningRate = 0.1
+
+  private val minimumAccuracy = 0.85
+
   @Ignore
-  @Test def `trained network json`(): Unit =
+  @Test def `mnist accuracy`(): Unit =
+    val preprocessorSource = Source.fromFile("test-resources/preprocessor.json")
+    val preprocessorJson = preprocessorSource.getLines().mkString
+    preprocessorSource.close()
 
-    val selectedNumOfRows = 999999999
+    val codec = Codec(preprocessorJson)
 
-    val learningRate = 0.1
+    def encode(header: Seq[String], row: Seq[String]): (List[Double], List[Double]) =
+      codec.encode(header.zip(row).toMap).splitAt(10)
 
-    val net = Net(List(784, 128, 64, 10), 1000)
+    val trainReader = CSVReader.open(new File("test-resources/mnist.csv"))
+    val trainIterator = trainReader.iterator
+    val header = trainIterator.next()
+    val trainData =
+      trainIterator.take(trainSize).map(row => encode(header, row)).toVector
+
+    val testReader = CSVReader.open(new File("test-resources/mnist.csv"))
+    val testData =
+      testReader.iterator.drop(1 + trainSize).take(testSize)
+        .map(row => encode(header, row)).toVector
 
     val startMillis = System.currentTimeMillis()
 
-    val preprocessorJsonSource: Source = Source.fromFile("test-resources/preprocessor.json")
-
-    val preprocessor = preprocessorJsonSource.getLines().mkString.pipe(Codec.apply)
-
-    val csvReaderFirst: CSVReader = CSVReader.open(new File("test-resources/mnist.csv"))
-
-    val csvIteratorFirst: Iterator[Seq[String]] = csvReaderFirst.iterator.take(selectedNumOfRows)
-
-    val csvReaderSecond: CSVReader = CSVReader.open(new File("test-resources/mnist.csv"))
-
-    val csvIteratorSecond: Iterator[Seq[String]] = csvReaderSecond.iterator.take(selectedNumOfRows)
-
-    val (headersMulti, rowsFirst) = csvIteratorFirst.splitAt(1)
-
-    val rowsSecond = csvIteratorSecond.drop(1)
-
-    val headers = headersMulti.next()
-
-    val ysWithXsMultiFirst: Iterator[(List[Double], List[Double])] =
-      rowsFirst.map { row =>
-        headers.zip(row)
-          .pipe(Map.from)
-          .pipe(preprocessor.encode)
-          .splitAt(10)
-      }
-
-    val fitNet = ysWithXsMultiFirst.foldLeft(net) { case (acc, (ys, xs)) =>
-      acc.fit(learningRate, xs, ys)
+    val trainedNet = (1 to epochs).foldLeft(Net(List(784, 64, 10), 1000L)) {
+      (net, _) =>
+        trainData.foldLeft(net) { case (current, (ys, xs)) =>
+          current.fit(learningRate, xs, ys)
+        }
     }
 
-    val outputPairs: Iterator[(List[Double], List[Double])] =
-      rowsSecond.map { row =>
-        val (ys, xs) =
-          headers
-            .zip(row)
-            .pipe(Map.from)
-            .pipe(preprocessor.encode)
-            .splitAt(10)
-        (ys, fitNet.predict(xs))
-      }
-
-    assertEquals(
-      0.0,
-      Stats.score(outputPairs),
-      0.001
-    )
+    val accuracy =
+      Stats.score(testData.map { case (ys, xs) =>
+        (ys, trainedNet.predict(xs))
+      }.iterator)
 
     val endMillis = System.currentTimeMillis()
 
-    println(s"${endMillis - startMillis}: the duration of SCORE experiment")
+    println(s"MNIST accuracy: $accuracy (${endMillis - startMillis} ms)")
+    assertTrue(
+      s"expected accuracy > $minimumAccuracy, but was $accuracy",
+      accuracy > minimumAccuracy
+    )
 
-    preprocessorJsonSource.close()
-
-    csvReaderFirst.close()
-
-    csvReaderSecond.close()
+    trainReader.close()
+    testReader.close()
