@@ -41,9 +41,9 @@ class CustomizedNetworkTest:
 
   val svgSource: Source = Source.fromFile("test-resources/drawing.svg")
 
-  val neuralNetworkJson: String = jsonSource.getLines.mkString
+  val neuralNetworkJson: String = jsonSource.getLines().mkString
 
-  val neuralNetworkSvg: String = svgSource.getLines.mkString
+  val neuralNetworkSvg: String = svgSource.getLines().mkString
 
   val neuralNetwork: Net =
     Net(neuralNetworkJson)

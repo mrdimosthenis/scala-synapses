@@ -1,2 +1,2 @@
-addSbtPlugin("com.geirsson" % "sbt-ci-release" % "1.5.7")
-addSbtPlugin("org.scalameta" % "sbt-mdoc" % "2.2.22" )
+addSbtPlugin("com.github.sbt" % "sbt-ci-release" % "1.12.1")
+addSbtPlugin("org.scalameta" % "sbt-mdoc" % "2.10.0")

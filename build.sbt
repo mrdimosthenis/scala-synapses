@@ -1,7 +1,7 @@
 inThisBuild(List(
   organization := "com.github.mrdimosthenis",
-  homepage := Some(url("https://github.com/mrdimosthenis/Synapses")),
-  licenses := List("MIT" -> url("https://rem.mit-license.org/")),
+  homepage := Some(url("https://github.com/mrdimosthenis/scala-synapses")),
+  licenses := List("MIT" -> url("https://opensource.org/licenses/MIT")),
   developers := List(
     Developer(
       "mrdimosthenis",
@@ -12,9 +12,11 @@ inThisBuild(List(
   )
 ))
 
-val scala3Version = "3.3.1"
+val scala3Version = "3.3.9"
 
-val circeVersion = "0.14.1"
+val latestScala3Version = "3.10.1"
+
+val circeVersion = "0.14.17"
 
 lazy val root = project
   .in(file("."))
@@ -23,13 +25,18 @@ lazy val root = project
 
     scalaVersion := scala3Version,
 
+    crossScalaVersions := List(scala3Version, latestScala3Version),
+
+    publish / skip := scalaVersion.value != scala3Version,
+
     libraryDependencies ++= Seq(
-      "org.scala-lang.modules" % "scala-parallel-collections_3" % "1.0.3",
+      "org.scala-lang.modules" %% "scala-parallel-collections" % "1.3.0",
       "io.circe" %% "circe-core" % circeVersion,
       "io.circe" %% "circe-generic" % circeVersion,
       "io.circe" %% "circe-parser" % circeVersion,
-      "com.novocode" % "junit-interface" % "0.11" % "test",
-      "com.github.tototoshi" % "scala-csv_3" % "1.3.8" % "test"
+      "com.novocode" % "junit-interface" % "0.11" % Test,
+      "junit" % "junit" % "4.13.2" % Test,
+      "com.github.tototoshi" %% "scala-csv" % "2.0.0" % Test
     )
   )
 
@@ -38,6 +45,7 @@ lazy val docs = project
   .settings(
     scalaVersion := scala3Version,
     mdocOut := (LocalRootProject / baseDirectory).value,
+    publish / skip := true
   )
   .dependsOn(root)
   .enablePlugins(MdocPlugin)

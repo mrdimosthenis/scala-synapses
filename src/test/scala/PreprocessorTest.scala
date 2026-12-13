@@ -16,7 +16,7 @@ class PreprocessorTest:
 
   val (headersMulti, rows) = csvIterator.splitAt(1)
 
-  val headers = headersMulti.next()
+  val headers: Seq[String] = headersMulti.next()
 
   val datapoints: Iterator[Map[String, String]] = rows.map { row =>
     val ksVs = headers.zip(row)
@@ -35,7 +35,7 @@ class PreprocessorTest:
 
   val preprocessorJsonSource: Source = Source.fromFile("test-resources/preprocessor.json")
 
-  val preprocessorJson: String = preprocessorJsonSource.getLines.mkString
+  val preprocessorJson: String = preprocessorJsonSource.getLines().mkString
 
   @Test def `preprocessor of/to json`(): Unit =
     assertEquals(
@@ -51,17 +51,16 @@ class PreprocessorTest:
   val randomDatapoint: Map[String, String] =
     preprocessor
       .attributes
-      .map { attribute =>
-        attribute match
-          case Discrete(s, values) =>
-            values
-              .length
-              .pipe(rnd.nextInt)
-              .toString
-              .pipe((s, _))
-          case Continuous(s, min, max) =>
-            val v = min + (max - min) * rnd.nextDouble()
-            (s, v.toString)
+      .map {
+        case Discrete(s, values) =>
+          values
+            .length
+            .pipe(rnd.nextInt)
+            .toString
+            .pipe((s, _))
+        case Continuous(s, min, max) =>
+          val v = min + (max - min) * rnd.nextDouble()
+          (s, v.toString)
       }
       .pipe(Map.from)
 
