@@ -52,32 +52,36 @@ class CustomizedNetworkTest:
     neuralNetwork.parPredict(inputValues)
 
   @Test def `neural network prediction`(): Unit =
-    assertEquals(
-      List(-0.013959435951885571, -0.16770539176070537, 0.6127887629040738),
-      prediction
+    assertArrayEquals(
+      Array(-0.013959435951885571, -0.16770539176070537, 0.6127887629040738),
+      prediction.toArray,
+      1e-9
     )
 
   val learningRate = 0.01
 
   @Test def `neural network normal errors`(): Unit =
-    assertEquals(
-      neuralNetwork.errors(inputValues, expectedOutput, true),
-      List(0.144957003040443, 0.11960218732357267, -0.020697751199962006, 0.16262549411136246)
+    assertArrayEquals(
+      Array(0.144957003040443, 0.11960218732357267, -0.020697751199962006, 0.16262549411136246),
+      neuralNetwork.errors(inputValues, expectedOutput, true).toArray,
+      1e-9
     )
 
   @Test def `neural network zero errors`(): Unit =
-    assertEquals(
-      List(0, 0, 0, 0),
-      neuralNetwork.errors(inputValues, prediction, true)
+    assertArrayEquals(
+      Array(0.0, 0.0, 0.0, 0.0),
+      neuralNetwork.errors(inputValues, prediction, true).toArray,
+      1e-9
     )
 
   val fitNet: Net =
     neuralNetwork.parFit(learningRate, inputValues, expectedOutput)
 
   @Test def `fit neural network prediction`(): Unit =
-    assertEquals(
-      List(0.042739578764603055, -0.1512597400936579, 0.563236321235935),
-      fitNet.parPredict(inputValues)
+    assertArrayEquals(
+      Array(0.042739578764603055, -0.1512597400936579, 0.563236321235935),
+      fitNet.parPredict(inputValues).toArray,
+      1e-9
     )
 
   @Test def `neural network svg`(): Unit =

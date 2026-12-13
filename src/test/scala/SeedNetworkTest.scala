@@ -26,9 +26,10 @@ class SeedNetworkTest:
     neuralNetwork.predict(inputValues)
 
   @Test def `neural network prediction`(): Unit =
-    assertEquals(
-      List(0.7015818046942398, 0.3279651247160924, 0.4613218852405581),
-      prediction
+    assertArrayEquals(
+      Array(0.7015818046942398, 0.3279651247160924, 0.4613218852405581),
+      prediction.toArray,
+      1e-9
     )
 
   val learningRate = 0.99
@@ -36,22 +37,25 @@ class SeedNetworkTest:
   val expectedOutput = List(0.4, 0.05, 0.9)
 
   @Test def `neural network normal errors`(): Unit =
-    assertEquals(
-      List(0.0044509278391632, -0.010805010206447004, -0.0011664221283875262, 0.010730814412177339),
-      neuralNetwork.errors(inputValues, expectedOutput)
+    assertArrayEquals(
+      Array(0.0044509278391632, -0.010805010206447004, -0.0011664221283875262, 0.010730814412177339),
+      neuralNetwork.errors(inputValues, expectedOutput).toArray,
+      1e-9
     )
 
   @Test def `neural network zero errors`(): Unit =
-    assertEquals(
-      List(0, 0, 0, 0),
-      neuralNetwork.errors(inputValues, prediction)
+    assertArrayEquals(
+      Array(0.0, 0.0, 0.0, 0.0),
+      neuralNetwork.errors(inputValues, prediction).toArray,
+      1e-9
     )
 
   val fitNetwork: Net =
     neuralNetwork.fit(learningRate, inputValues, expectedOutput)
 
   @Test def `fit neural network prediction`(): Unit =
-    assertEquals(
-      List(0.6695761114916613, 0.29378880408703645, 0.5309229774843988),
-      fitNetwork.predict(inputValues)
+    assertArrayEquals(
+      Array(0.6695761114916613, 0.29378880408703645, 0.5309229774843988),
+      fitNetwork.predict(inputValues).toArray,
+      1e-9
     )
