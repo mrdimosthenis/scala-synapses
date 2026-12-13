@@ -9,9 +9,7 @@ type Layer = LazyList[Neuron]
 object Layer:
 
   def realize(layer: Layer): Layer =
-    layer.map(Neuron.realize)
-    layer.force
-    layer
+    layer.map(Neuron.realize).force
 
   extension[A] (lazyList: LazyList[A])
     def pmap[B](f: A => B): LazyList[B] =

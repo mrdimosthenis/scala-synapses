@@ -9,9 +9,7 @@ type Network = LazyList[Layer]
 object Network:
 
   def realize(network: Network): Network =
-    network.map(Layer.realize)
-    network.force
-    network
+    network.map(Layer.realize).force
 
   def init(layerSizes: LazyList[Int],
            activationF: Int => Activation,

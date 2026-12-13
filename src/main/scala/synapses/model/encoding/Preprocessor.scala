@@ -15,9 +15,7 @@ type Preprocessor = LazyList[Attribute]
 object Preprocessor:
 
   private def realize(preprocessor: Preprocessor): Preprocessor =
-    preprocessor.map(Attribute.realize)
-    preprocessor.force
-    preprocessor
+    preprocessor.map(Attribute.realize).force
 
   def init(keysWithFlags: LazyList[(String, Boolean)],
            dataset: Iterator[Map[String, String]]): Preprocessor =
