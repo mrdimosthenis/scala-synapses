@@ -40,7 +40,7 @@ object Neuron:
         .activationF
         .inverse(output)
         .pipe(error * neuron.activationF.deriv(_))
-    val inErrors = input.map(_ * commonFactor)
+    val inErrors = neuron.weights.tail.map(_ * commonFactor)
     val newNeuron =
       neuron
         .weights

@@ -37,7 +37,7 @@ class SeedNetworkTest:
 
   @Test def `neural network normal errors`(): Unit =
     assertEquals(
-      List(-0.024340361539339307, -0.013691453365878362, -0.012440626526733252, -0.011590636761417986),
+      List(0.0013408678400788172, -0.006709438075565601, 0.006684933266431233, -3.4739095432122376E-4),
       neuralNetwork.errors(inputValues, expectedOutput)
     )
 
@@ -52,6 +52,6 @@ class SeedNetworkTest:
 
   @Test def `fit neural network prediction`(): Unit =
     assertEquals(
-      List(0.3000848628242431, 0.26517382555679964, 0.548974781113718),
+      List(0.30533997056431883, 0.264182656868348, 0.555672868121057),
       fitNetwork.predict(inputValues)
     )
