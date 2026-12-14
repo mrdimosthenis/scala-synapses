@@ -7,7 +7,7 @@ package synapses
  * ### Install synapses
  *
  * ```scala
- * libraryDependencies += "com.github.mrdimosthenis" %% "synapses" % "8.0.0"
+ * libraryDependencies += "com.github.mrdimosthenis" %% "synapses" % "8.1.0"
  * ```
  *
  * ### Import the `Net` object
