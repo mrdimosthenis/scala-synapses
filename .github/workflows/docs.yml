@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -31,7 +31,7 @@ jobs:
           cache: sbt
       - uses: sbt/setup-sbt@v1
       - name: Build documentation
-        run: sbt -batch "docs/mdoc" "++${DOCS_SCALA_VERSION} doc"
+        run: sbt -batch "docs/mdoc" "set scalaVersion := \"${DOCS_SCALA_VERSION}\"" doc
       - name: Assemble site
         run: |
           mkdir -p site
