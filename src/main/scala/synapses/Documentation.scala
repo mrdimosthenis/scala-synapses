@@ -2,6 +2,8 @@ package synapses
 
 /** **Synapses** is a plug-and-play library for **neural networks** written in **Scala 3**!
  *
+ * API documentation: <https://mrdimosthenis.github.io/scala-synapses/api/>
+ *
  * ## Basic usage
  *
  * ### Install synapses

@@ -2,6 +2,8 @@
 
 A plug-and-play library for **neural networks** written in **Scala 3**!
 
+API documentation: <https://mrdimosthenis.github.io/scala-synapses/api/>
+
 ## Basic usage
 
 ### Install synapses
@@ -259,7 +261,7 @@ val encodedSetosa = codec.encode(setosa)
 
 ```scala
 codec.decode(encodedSetosa)
-// res9: Map[String, String] = HashMap(
+// res9: Map[String, String] = Map(
 //   "species" -> "setosa",
 //   "sepal_width" -> "3.1",
 //   "petal_width" -> "0.1",
