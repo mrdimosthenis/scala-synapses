@@ -5,6 +5,10 @@ on:
     branches: [master]
   workflow_dispatch:
 
+env:
+  # 3.3.x ScalaDoc has a broken link interceptor ($.get without jQuery); 3.10.1 is fixed.
+  DOCS_SCALA_VERSION: "3.10.1"
+
 permissions:
   contents: read
   pages: write
@@ -27,14 +31,12 @@ jobs:
           cache: sbt
       - uses: sbt/setup-sbt@v1
       - name: Build documentation
-        run: sbt -batch "docs/mdoc" doc
+        run: sbt -batch "docs/mdoc" "++${DOCS_SCALA_VERSION} doc"
       - name: Assemble site
         run: |
           mkdir -p site
           cp readme.md site/index.md
-          api_dir="$(find target -maxdepth 3 -type d -path '*/scala-*/api' | head -n 1)"
-          test -n "$api_dir"
-          cp -R "$api_dir" site/api
+          cp -R "target/scala-${DOCS_SCALA_VERSION}/api" site/api
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Build with Jekyll
