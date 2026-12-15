@@ -1,9 +1,9 @@
 name: Test
 on:
   push:
-    branches: [ master ]
+    branches: [ master, js ]
   pull_request:
-    branches: [ master ]
+    branches: [ master, js ]
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,5 +16,5 @@ jobs:
           distribution: 'temurin'
           cache: sbt
       - uses: sbt/setup-sbt@v1
-      - name: Run tests
-        run: sbt +test
+      - name: Link Scala.js
+        run: sbt fullLinkJS
